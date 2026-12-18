@@ -28,6 +28,7 @@ def get_info_from_chat(data: dict):
     user_call_name: str = persona.get("userCallName")
     user_gender: str = persona.get("userGender")
     ai_tags: list = persona.get("tags")
+    message_at: str = data.get("messageAt")
 
     return (
         api_key,
@@ -39,6 +40,7 @@ def get_info_from_chat(data: dict):
         user_call_name,
         user_gender,
         ai_tags,
+        message_at,
     )
 
 

@@ -29,5 +29,4 @@
     <ItemGroup>
         <Content Include="Resource\**" CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
-
 </Project>

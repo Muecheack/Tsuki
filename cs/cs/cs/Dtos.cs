@@ -17,7 +17,14 @@ public record UserChatDto(string userName, int? sessionId, string message, strin
 public record AIChatDto(string aiName, int? sessionId, string message, string type, string wantReply);
 
 // 发给 AI 的载荷，sessionId 要带回来
-public record AiPayload(string apiKey, int sessionId, AiInfo persona, Dictionary<string, List<RoleContent>> messages);
+// codex 2026-12-18: 根级 messageAt 使用 yyyy-MM-dd HH:mm:ss 格式的可读字符串；没有消息时为 null。
+public record AiPayload(
+    string apiKey,
+    int sessionId,
+    AiInfo persona,
+    Dictionary<string,
+    List<RoleContent>> messages, string? messageAt
+);
 
 public record PrePersonDto(string userName, string aiName);
 
@@ -28,7 +35,8 @@ public record UserNamePayload(
     List<string> tags,
     List<IdDescription> avatars,
     string gender,
-    string callName);
+    string callName
+);
 
 public record PrePersonPayload(string apiKey, Dictionary<string, UserNamePayload> sessionDict);
 

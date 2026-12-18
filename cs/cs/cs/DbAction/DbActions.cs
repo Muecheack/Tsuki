@@ -144,6 +144,17 @@ public class DbActions
         return fi;
     }
 
+    // codex 2026-12-18: 单独新增查询，读取当前会话最后一条消息的 SendAt；同一时间按 Id 取最后保存的消息。
+    public async Task<DateTime?> GetLatestMessageAtAsync(int sessionId)
+    {
+        return await _db.Messages
+            .Where(x => x.SessionId == sessionId)
+            .OrderByDescending(x => x.SendAt)
+            .ThenByDescending(x => x.Id)
+            .Select(x => (DateTime?)x.SendAt)
+            .FirstOrDefaultAsync();
+    }
+
     // 跟据sessionId把当前AI的name, tags, avatar描述拿出来
     private async Task<AiInfo> GetInfoOfCurrAi(int sessionId, int userId)
     {
@@ -197,6 +208,11 @@ public class DbActions
             [userName] = result
         };
         var aiInfo = await GetInfoOfCurrAi(sessionId, userId);
-        return new AiPayload(apiKey, sessionId, aiInfo, end);
+        // codex 2026-12-18: 根部 messageAt 直接调用新增的数据库查询；会话没有消息时查询结果为 null。
+        var messageAt = await GetLatestMessageAtAsync(sessionId);
+        // codex 2026-12-18: 固化为 Python 可直接接收的日期字符串，并使用固定区域格式避免随系统区域变化。
+        var messageAtText = messageAt?.ToString("yyyy-MM-dd HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture);
+        // codex 2026-12-18: 将格式化后的 messageAt 字符串作为 AiPayload 根部字段返回。
+        return new AiPayload(apiKey, sessionId, aiInfo, end, messageAtText);
     }
 }

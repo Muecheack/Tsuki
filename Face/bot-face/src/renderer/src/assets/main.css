@@ -13,5 +13,5 @@ body {
 }
 
 .ms-Icon {
-    font-family: 'Segoe Fluent Icons', 'Segoe MDL2 Assets' !important;
+  font-family: 'Segoe Fluent Icons', 'Segoe MDL2 Assets', FluentIcons, FabricMDL2Icons !important;
 }

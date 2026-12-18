@@ -28,12 +28,13 @@ ordinary_chat_bp = Blueprint("ordinary_chat", __name__)
         userCallName: xxx,
         userGender: xxx,
         tags: [string]
-    }
+    },
     'messages': {
             '测试用户1': [
                 {'role': 'user', 'content': '你好'}
             ]
-    }
+    },
+    'messahe_at': "xxx"
 }
 
 回:
@@ -62,6 +63,7 @@ def ordinary_chat() -> Response:
         user_call_name,
         user_gender,
         ai_tags,
+        messahe_at,
     ) = info_from_chat
     logger.info(
         "解析请求完成: sessionId=%s, name=%s, 历史消息条数=%s",
@@ -75,7 +77,13 @@ def ordinary_chat() -> Response:
     )
 
     to_promp_file_normal(
-        ai_name, name, user_gender, user_call_name, avatar_description, ai_tags
+        ai_name,
+        name,
+        user_gender,
+        user_call_name,
+        avatar_description,
+        ai_tags,
+        messahe_at,
     )
 
     # 接收到的sessionId: sessionId, name: messages, session_list: {'测试用户1': [{'role': 'user', 'content': '你好'}]}
